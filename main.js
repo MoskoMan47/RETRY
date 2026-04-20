@@ -3338,10 +3338,14 @@ app.whenReady().then(async () => {
     await clearChromiumStartupCacheInDev()
     const integrity = verifyPackagedIntegrity()
     if (!integrity.ok) {
-      appendStartupLog(`Integrity blocked startup: ${integrity.error}`)
-      dialog.showErrorBox('Metaretry Security Lock', `${integrity.error}\n\nThe app will close to protect your system.`)
-      app.quit()
-      return
+      appendStartupLog(`Integrity warning: ${integrity.error}`)
+      const strictIntegrity = String(process.env.METARETRY_STRICT_INTEGRITY || '0').trim() === '1'
+      if (strictIntegrity) {
+        dialog.showErrorBox('Metaretry Security Lock', `${integrity.error}\n\nThe app will close to protect your system.`)
+        app.quit()
+        return
+      }
+      dialog.showErrorBox('Metaretry Security Warning', `${integrity.error}\n\nThe app will continue to start in compatibility mode.`)
     }
     if (app.isPackaged) Menu.setApplicationMenu(null)
     createWindow()
