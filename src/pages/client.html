@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' file: data: blob:; script-src 'self';"/>
+  <link rel="stylesheet" href="../styles/global.css"/>
+  <link rel="stylesheet" href="../styles/client.css"/>
+</head>
+<body>
+<div class="client-drag"></div>
+<div class="client-controls">
+  <button id="clientMusicToggle" class="client-music is-on" aria-label="Toggle client music" title="Client music">
+    <span class="music-wave"><i></i><i></i><i></i></span>
+  </button>
+  <button id="clientMinBtn" class="client-win minimize" aria-label="Minimize"></button>
+  <button id="clientCloseBtn" class="client-win close" aria-label="Close"></button>
+</div>
+
+<div class="client-bg-grid"></div>
+<div class="client-orb orb-a"></div>
+<div class="client-orb orb-b"></div>
+<div class="client-orb orb-c"></div>
+
+<main class="retry-client" id="retryClient">
+  <aside class="product-rail">
+    <div class="client-brand">
+      <div class="brand-mark">R</div>
+      <div>
+        <div class="brand-name">RETRY</div>
+        <div class="brand-sub">client v1.0</div>
+      </div>
+      <button id="clientAudioSettingsBtn" class="client-audio-settings-btn" type="button" aria-label="Audio settings" title="Audio settings">
+        <span class="settings-glyph" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+      </button>
+      <div id="clientAudioPanel" class="brand-audio-panel" role="dialog" aria-label="Client audio controls" aria-hidden="true">
+        <div class="audio-panel-title">Client Audio</div>
+        <label class="audio-row">
+          <span>Music type</span>
+          <div class="audio-select-wrap">
+            <button id="clientAudioSourceBtn" class="audio-select-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span id="clientAudioSourceLabel">Music Client</span>
+              <i></i>
+            </button>
+            <div id="clientAudioSourceMenu" class="audio-select-menu" role="listbox" aria-hidden="true">
+              <button class="audio-select-option" type="button" data-value="music-client" role="option">Music Client</button>
+              <button class="audio-select-option" type="button" data-value="music-client-2" role="option">Music Client 2</button>
+              <button class="audio-select-option" type="button" data-value="music-client-3" role="option">Music Client 3</button>
+              <button class="audio-select-option" type="button" data-value="music-client-4" role="option">Music Client 4</button>
+              <button class="audio-select-option" type="button" data-value="music-client-5" role="option">Music Client 5</button>
+            </div>
+          </div>
+        </label>
+        <div class="audio-row audio-row-split">
+          <span>Start sound</span>
+          <button id="clientStartSoundToggle" class="audio-toggle-btn" type="button">On</button>
+        </div>
+        <div class="audio-row audio-row-split">
+          <span>Background music</span>
+          <button id="clientMusicMainToggle" class="audio-toggle-btn" type="button">On</button>
+        </div>
+        <div class="audio-row audio-row-split">
+          <span>Volume</span>
+          <div class="audio-volume-controls">
+            <button id="clientMusicVolDown" class="audio-step-btn" type="button" aria-label="Volume down">-</button>
+            <b id="clientMusicVolValue">100%</b>
+            <button id="clientMusicVolUp" class="audio-step-btn" type="button" aria-label="Volume up">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-label">Products</div>
+    <button class="product-tab active" data-product="metaretry" type="button">
+      <span class="tab-icon">M</span>
+      <span>
+        <b>Metaretry</b>
+        <small>Privacy toolkit</small>
+      </span>
+      <i class="tab-state" id="metaretryTabState">READY</i>
+    </button>
+    <button class="product-tab is-soon" data-product="retryguard" type="button" disabled aria-disabled="true">
+      <span class="tab-icon">G</span>
+      <span>
+        <b>RetryGuard</b>
+        <small>Threat shield</small>
+      </span>
+      <i class="tab-state soon">SOON</i>
+    </button>
+    <button class="product-tab is-soon" data-product="retryflow" type="button" disabled aria-disabled="true">
+      <span class="tab-icon">F</span>
+      <span>
+        <b>RetryFlow</b>
+        <small>Workflow engine</small>
+      </span>
+      <i class="tab-state soon">SOON</i>
+    </button>
+    <button class="product-tab is-soon" data-product="retryscan" type="button" disabled aria-disabled="true">
+      <span class="tab-icon">S</span>
+      <span>
+        <b>RetryScan</b>
+        <small>Smart scanner</small>
+      </span>
+      <i class="tab-state soon">SOON</i>
+    </button>
+
+    <div class="client-footer">
+      <div class="footer-dot"></div>
+      <span>Local launcher online</span>
+    </div>
+  </aside>
+
+  <section class="product-stage">
+    <div class="stage-scroll" id="stageScroll">
+      <header class="hero-panel">
+        <div class="hero-copy">
+          <div class="eyebrow">Selected Tool</div>
+          <h1 id="productTitle">METARETRY</h1>
+          <p id="productDesc">Metaretry is a local Windows privacy toolkit for preparing files before publishing, sending, or archiving. It focuses on metadata cleaning, media conversion, compression, download history, and clear verification reports.</p>
+          <div class="hero-meta">
+            <span>Local-first processing</span>
+            <span>Metadata verification</span>
+            <span>Windows desktop suite</span>
+            <span>v1.0 release client</span>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-action" id="primaryAction" type="button"><span>Start</span></button>
+            <button class="ghost-action" id="detailsAction" type="button"><span>View details</span><i></i></button>
+          </div>
+        </div>
+        <div class="hero-device" aria-hidden="true">
+          <div class="device-top"></div>
+          <div class="mini-sidebar"></div>
+          <div class="mini-content">
+            <span></span><span></span><span></span>
+            <div class="mini-console"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="info-grid">
+        <article class="info-card">
+          <div class="card-kicker">Purpose</div>
+          <h2>Prepare files before they leave your PC</h2>
+          <p>Metaretry helps you reduce hidden metadata, convert files into cleaner formats, compress media, and check whether output still contains privacy signals.</p>
+        </article>
+        <article class="info-card">
+          <div class="card-kicker">How To Use</div>
+          <h2>Choose, confirm, process, verify</h2>
+          <p>Select a module, add files, confirm the file panel, choose settings, then run. The console reports exactly what happened and what needs attention.</p>
+        </article>
+        <article class="info-card wide">
+          <div class="card-kicker">Included in Metaretry v1.0</div>
+          <div class="module-list">
+            <span>Clean Metadata</span>
+            <span>Check Metadata</span>
+            <span>Clean PC</span>
+            <span>Compress Files</span>
+            <span>Convert Media</span>
+            <span>TikTok Download</span>
+            <span>Local Download History</span>
+            <span>Theme & Notification Settings</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="detail-panel">
+        <article class="detail-card">
+          <div class="detail-num">01</div>
+          <div>
+            <h3>Privacy Cleaner</h3>
+            <p>Remove EXIF, GPS, XMP, IPTC, app traces, export timestamps, and other hidden identifiers from supported files.</p>
+          </div>
+        </article>
+        <article class="detail-card">
+          <div class="detail-num">02</div>
+          <div>
+            <h3>Media Studio</h3>
+            <p>Convert audio, video, and image formats with presets designed to reduce glitches and keep output predictable.</p>
+          </div>
+        </article>
+        <article class="detail-card">
+          <div class="detail-num">03</div>
+          <div>
+            <h3>Review & History</h3>
+            <p>Check metadata after cleaning, read clear console reports, and keep downloaded videos available inside local History storage.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="feature-matrix">
+        <div class="matrix-head">
+          <span>Core Capabilities</span>
+          <b>What Metaretry does today</b>
+        </div>
+        <div class="matrix-grid">
+          <article>
+            <strong>Cleaner</strong>
+            <p>Strip document, EXIF, GPS, IPTC, XMP, software, timestamp, and workflow traces when supported by the file type.</p>
+          </article>
+          <article>
+            <strong>Check Metadata</strong>
+            <p>Scan files after processing and classify results as safe, medium, or risk with a readable report.</p>
+          </article>
+          <article>
+            <strong>Convert</strong>
+            <p>Convert audio, video, and image files with format-specific validation so the wrong file type is rejected early.</p>
+          </article>
+          <article>
+            <strong>Download</strong>
+            <p>Download TikTok videos, store a local protected copy, and restore from History without depending on the original file location.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="soon-panel">
+        <div class="soon-title">
+          <span>Metaretry roadmap</span>
+          <b>Important upcoming updates</b>
+        </div>
+        <div class="soon-grid">
+          <article>
+            <strong>Rust Processing Core</strong>
+            <p>A faster native engine for heavy jobs, stronger packaging, and better long-term protection.</p>
+          </article>
+          <article>
+            <strong>Auto Update System</strong>
+            <p>A real update channel so future versions can be delivered without reinstalling manually.</p>
+          </article>
+          <article>
+            <strong>Batch Presets</strong>
+            <p>Reusable cleaning, conversion, and compression presets for repeated workflows.</p>
+          </article>
+          <article>
+            <strong>Encrypted Local Vault</strong>
+            <p>Optional protected storage for important downloaded or processed files inside the client.</p>
+          </article>
+          <article>
+            <strong>More Download Sources</strong>
+            <p>YouTube, Instagram, Facebook, and Pinterest modules after the TikTok downloader is stable.</p>
+          </article>
+          <article>
+            <strong>Advanced Metadata Profiles</strong>
+            <p>More aggressive cleaning profiles for platform-specific export workflows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="ai-panel">
+        <div class="ai-copy">
+          <div class="card-kicker">Premium AI Tools</div>
+          <h2>Built for faster e-commerce work</h2>
+          <p>
+            The upcoming AI layer is planned to become one of Metaretry's strongest upgrades. It will help users analyze scripts,
+            reject weak videos, review landing pages, and understand ad creative DNA before launching campaigns.
+          </p>
+          <p>
+            The goal is simple: make e-commerce decisions easier, faster, and less random by turning messy creative work into clear
+            signals, warnings, and recommendations inside the same desktop client.
+          </p>
+        </div>
+        <div class="ai-tools-grid">
+          <article>
+            <span>AI</span>
+            <strong>Script Analyzer</strong>
+            <p>Review hooks, angles, claims, and structure before recording or publishing creatives.</p>
+          </article>
+          <article>
+            <span>AI</span>
+            <strong>VideoReject SL</strong>
+            <p>Spot weak video patterns and quality problems before wasting upload or ad testing time.</p>
+          </article>
+          <article>
+            <span>AI</span>
+            <strong>AnalyzeUR LP</strong>
+            <p>Inspect landing pages for trust, clarity, friction, and conversion risks.</p>
+          </article>
+          <article>
+            <span>AI</span>
+            <strong>AdDNA</strong>
+            <p>Break down winning ad patterns into reusable signals for future products.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="client-showcase">
+        <div class="showcase-head">
+          <span>Metaretry Preview</span>
+          <b>Inside the current app</b>
+        </div>
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="../assets/client/metaretry-preview-1.png" alt="Metaretry main workspace preview"/>
+            </div>
+            <div class="showcase-copy">
+              <strong>Main Workspace</strong>
+              <p>The central interface where tools, file confirmation, console logs, and processing actions stay visible in one clean flow.</p>
+            </div>
+          </article>
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="../assets/client/metaretry-preview-2.png" alt="Metaretry settings preview"/>
+            </div>
+            <div class="showcase-copy">
+              <strong>Settings Control</strong>
+              <p>Theme, language, notifications, cache, and workflow settings are grouped for quick adjustments.</p>
+            </div>
+          </article>
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="../assets/client/metaretry-preview-3.png" alt="Metaretry processing preview"/>
+            </div>
+            <div class="showcase-copy">
+              <strong>Processing Feedback</strong>
+              <p>Progress overlays and console messages explain what the app is doing while files are being processed.</p>
+            </div>
+          </article>
+          <article class="showcase-card">
+            <div class="showcase-img-wrap">
+              <img src="../assets/client/metaretry-preview-4.png" alt="Metaretry download history preview"/>
+            </div>
+            <div class="showcase-copy">
+              <strong>Local History</strong>
+              <p>Downloaded content can remain available inside the app for preview and restore after the original copy is removed.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="release-panel">
+        <div class="release-card">
+          <span>Release</span>
+          <strong>Metaretry v1.0</strong>
+          <p>Initial public desktop build focused on privacy tools, media processing, download history, and a polished local client.</p>
+        </div>
+        <div class="release-card">
+          <span>Supported Devices</span>
+          <strong>Windows 10 / 11</strong>
+          <p>Designed for modern Windows desktops and laptops. The app uses local tools bundled with the installer.</p>
+        </div>
+        <div class="release-card">
+          <span>Processing Model</span>
+          <strong>Local First</strong>
+          <p>Core file processing runs on the user's machine. History storage and cache stay inside Metaretry's local app data.</p>
+        </div>
+        <div class="release-card">
+          <span>Best Used For</span>
+          <strong>Creators & E-commerce</strong>
+          <p>Prepare creatives, clean files before upload, verify metadata, and keep a cleaner workflow for publishing campaigns.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="../js/client.js"></script>
+</body>
+</html>

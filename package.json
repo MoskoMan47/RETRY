@@ -1,0 +1,81 @@
+{
+  "name": "metaretry-electron",
+  "version": "1.0.0",
+  "description": "Metaretry Electron desktop app",
+  "main": "main.js",
+  "scripts": {
+    "start": "set ELECTRON_RUN_AS_NODE=&& electron .",
+    "build": "electron-builder build --config electron-builder.yml",
+    "build:win": "electron-builder build --win --config electron-builder.yml",
+    "build:nsis": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:protected": "node scripts/build-protected.js",
+    "release:readiness": "node scripts/release-security-readiness.js",
+    "build:release-secure": "npm run release:readiness && npm run build:protected -- --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "@electron/fuses": "^1.8.0",
+    "electron": "^37.2.6",
+    "electron-builder": "^24.13.3",
+    "javascript-obfuscator": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.metaretry.desktop",
+    "productName": "Metaretry",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*",
+      "tools/**/*",
+      "Client Sound/**/*",
+      "Sounds UI/**/*",
+      "Image/**/*",
+      "integrity-manifest.json",
+      "package.json"
+    ],
+    "beforePack": "scripts/electron-builder-before-pack.js",
+    "afterPack": "scripts/electron-builder-after-pack.js",
+    "asar": true,
+    "asarUnpack": [
+      "tools/**",
+      "Client Sound/**",
+      "Sounds UI/**"
+    ],
+    "compression": "normal",
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Metaretry",
+      "uninstallDisplayName": "Metaretry"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+.drag-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  -webkit-app-region: drag;
+}
+
+.window-controls {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  -webkit-app-region: no-drag;
+}
+
+.win-btn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.win-btn.minimize {
+  background: #febc2e;
+  box-shadow: 0 0 8px rgba(254, 188, 46, 0.25);
+}
+
+.win-btn.close {
+  background: #ff5f57;
+  box-shadow: 0 0 8px rgba(255, 95, 87, 0.25);
+}
+
+.win-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.bg-grid {
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(91,106,240,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,106,240,0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.glow {
+  position: fixed;
+  width: 440px; height: 440px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,106,240,0.13), transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
+  animation: glowPulse 2.2s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100%{ transform: translate(-50%,-50%) scale(1);    opacity:1;   }
+  50%    { transform: translate(-50%,-50%) scale(1.12);  opacity:0.7; }
+}
+
+/* Screen */
+.screen {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; align-items: center;
+  height: 100vh; justify-content: center; gap: 0;
+  opacity: 0; animation: fadeIn 0.35s ease 0s forwards;
+}
+@keyframes fadeIn { to { opacity:1; } }
+
+/* Logo */
+.logo-mark {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  margin-bottom: 22px;
+  opacity: 0; transform: scale(0.3);
+  animation: logoIn 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.2s forwards;
+}
+@keyframes logoIn { to { opacity:1; transform:scale(1); } }
+.logo-mark::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(circle at 30% 30%, rgba(91,106,240,0.3), transparent 60%);
+}
+.logo-inner {
+  width:22px; height:22px;
+  border:2px solid var(--accent); border-radius:5px;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+}
+.logo-core {
+  width:10px; height:10px;
+  background:var(--accent); border-radius:2px; opacity:0.55;
+}
+
+/* Name */
+.app-name {
+  font-family:'IBM Plex Mono',monospace;
+  font-size:22px; font-weight:500;
+  color:var(--on); letter-spacing:0.22em;
+  opacity:0; transform:translateY(10px);
+  animation: nameIn 0.45s cubic-bezier(0.16,1,0.3,1) 0.42s forwards;
+}
+@keyframes nameIn { to { opacity:1; transform:translateY(0); } }
+
+.app-ver {
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px; color:var(--dim); letter-spacing:0.2em;
+  margin-top:6px;
+  opacity:0; animation:fadeUp 0.4s ease 0.62s forwards;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* Separator */
+.sep-wrap { margin-top:20px; width:200px; height:4px; overflow:hidden; }
+.sep-line {
+  height:1px; background:var(--accent);
+  width:0; position:relative;
+  animation: lineExpand 0.65s cubic-bezier(0.16,1,0.3,1) 0.72s forwards;
+}
+@keyframes lineExpand { to { width:200px; } }
+.sep-shimmer {
+  position:absolute; top:0; left:-60px;
+  width:60px; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);
+  animation: shimLine 1.8s ease 1.4s infinite;
+}
+@keyframes shimLine { from{left:-60px} to{left:200px} }
+
+/* Status */
+.status-text {
+  margin-top:18px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px; color:var(--dim); letter-spacing:0.15em;
+  text-align:center; min-width:220px;
+  opacity:0; animation:fadeUp 0.4s ease 0.85s forwards;
+  transition: opacity 0.15s ease;
+}
+.status-text.changing { opacity:0; transform:translateY(-4px); }
+.status-text.error {
+  color: var(--red);
+  letter-spacing: 0.08em;
+  max-width: 460px;
+  line-height: 1.7;
+}
+
+/* Progress */
+.progress-wrap {
+  margin-top:36px; width:200px; height:2px;
+  background:var(--line); border-radius:2px; overflow:hidden;
+  opacity:0; animation:fadeUp 0.4s ease 0.9s forwards;
+}
+.progress-fill {
+  height:100%; width:0%;
+  background:linear-gradient(90deg,#4a58d4,var(--accent),#8b96ff);
+  border-radius:2px;
+  transition: width 0.18s ease, background 0.18s ease;
+}
+.progress-fill.error { background: linear-gradient(90deg, var(--red), #ff8f8f); }
+
+/* Dots */
+.dots {
+  display:flex; gap:8px; align-items:center;
+  margin-top:12px;
+  opacity:0; animation:fadeUp 0.4s ease 1s forwards;
+}
+.dot {
+  width:7px; height:7px; border-radius:50%; background:var(--accent);
+}
+.dot:nth-child(1){ animation:dotPulse 0.9s ease-in-out 0.0s infinite; }
+.dot:nth-child(2){ animation:dotPulse 0.9s ease-in-out 0.2s infinite; }
+.dot:nth-child(3){ animation:dotPulse 0.9s ease-in-out 0.4s infinite; }
+@keyframes dotPulse {
+  0%,100%{ transform:scale(1);    opacity:1;    }
+  50%    { transform:scale(0.45); opacity:0.28; }
+}
+
+.retry-btn {
+  margin-top: 20px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: var(--blue-s);
+  border: 1px solid var(--blue-m);
+  color: var(--on);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  -webkit-app-region: no-drag;
+}
+
+.retry-btn:hover {
+  transform: translateY(-1px);
+  background: var(--blue-m);
+  border-color: var(--blue-b);
+}
+
+.retry-btn[hidden] { display: none; }
+

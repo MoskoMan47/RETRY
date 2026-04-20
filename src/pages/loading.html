@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <link rel="stylesheet" href="../styles/global.css"/>
+  <link rel="stylesheet" href="../styles/loading.css"/>
+</head>
+<body>
+<div class="drag-bar"></div>
+<div class="window-controls">
+  <button id="winMinBtn" class="win-btn minimize" type="button" aria-label="Minimize"></button>
+  <button id="winCloseBtn" class="win-btn close" type="button" aria-label="Close"></button>
+</div>
+
+<div class="bg-grid"></div>
+<div class="glow"></div>
+
+<div class="screen" id="screen">
+
+  <div class="logo-mark" id="logoMark">
+    <div class="logo-inner"><div class="logo-core"></div></div>
+  </div>
+
+  <div class="app-name"  id="appName">METARETRY</div>
+  <div class="app-ver"   id="appVer">v1.0</div>
+
+  <div class="sep-wrap">
+    <div class="sep-line" id="sepLine">
+      <div class="sep-shimmer"></div>
+    </div>
+  </div>
+
+  <div class="status-text" id="statusText">Initializing system...</div>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="dots">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <button class="retry-btn" id="retryBtn" type="button" hidden>Retry startup check</button>
+
+</div>
+
+<script src="../js/loading.js"></script>
+</body>
+</html>

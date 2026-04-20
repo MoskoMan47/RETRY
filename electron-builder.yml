@@ -1,0 +1,50 @@
+﻿appId: com.metaretry.desktop
+productName: Metaretry
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - main.js
+  - preload.js
+  - src/**/*
+  - assets/**/*
+  - tools/**/*
+  - Client Sound/**/*
+  - Sounds UI/**/*
+  - Image/**/*
+  - package.json
+
+asar: true
+asarUnpack:
+  - tools/**
+  - Client Sound/**
+  - Sounds UI/**
+
+compression: normal
+forceCodeSigning: false
+
+win:
+  icon: build/icon.ico
+  sign: false
+  signAndEditExecutable: false
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Metaretry
+
+publish:
+  - provider: github

@@ -1,0 +1,338 @@
+﻿* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080f;
+  color: #e8eaf6;
+  font-family: 'Courier New', monospace;
+  user-select: none;
+}
+
+.particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.orb {
+  position: fixed;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.18;
+  z-index: 2;
+  pointer-events: none;
+  animation: orbDrift 14s ease-in-out infinite alternate;
+}
+
+.orb-one {
+  top: -110px;
+  left: 40px;
+  background: rgba(80, 200, 255, 0.55);
+}
+
+.orb-two {
+  right: -130px;
+  bottom: 30px;
+  background: rgba(167, 139, 250, 0.55);
+  animation-delay: -4s;
+}
+
+.orb-three {
+  left: 150px;
+  bottom: -140px;
+  background: rgba(80, 120, 255, 0.4);
+  animation-delay: -7s;
+}
+
+.scan-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: -80px;
+  height: 80px;
+  z-index: 4;
+  background: linear-gradient(180deg, transparent, rgba(80, 200, 255, 0.16), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: scanDown 5s ease-in-out infinite;
+}
+
+.splash-drag {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 42px;
+  z-index: 20;
+  -webkit-app-region: drag;
+}
+
+.splash-controls {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 30;
+  -webkit-app-region: no-drag;
+}
+
+.splash-win-btn {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.splash-win-btn.minimize {
+  background: #febc2e;
+  box-shadow: 0 0 10px rgba(254, 188, 46, 0.28);
+}
+
+.splash-win-btn.close {
+  background: #ff5f57;
+  box-shadow: 0 0 10px rgba(255, 95, 87, 0.28);
+}
+
+.splash-win-btn:hover {
+  transform: translateY(-1px) scale(1.06);
+  filter: brightness(1.08);
+}
+
+.splash-root {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(80, 200, 255, 0.08), transparent 34%),
+    radial-gradient(circle at 75% 70%, rgba(167, 139, 250, 0.08), transparent 35%);
+}
+
+.splash-root.leaving {
+  animation: rootOut 0.42s ease forwards;
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(30px);
+  opacity: 0;
+  animation: logoEnter 1.4s ease forwards;
+}
+
+.hex-symbol {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 22px rgba(80, 200, 255, 0.18));
+}
+
+.hex-ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.hex-ring polygon {
+  fill: transparent;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.hex-outer {
+  animation: hexClockwise 12s linear infinite;
+}
+
+.hex-outer polygon {
+  stroke: rgba(80, 200, 255, 0.88);
+  filter: drop-shadow(0 0 8px rgba(80, 200, 255, 0.62));
+}
+
+.hex-inner {
+  animation: hexCounter 8s linear infinite;
+}
+
+.hex-inner polygon {
+  stroke: rgba(167, 139, 250, 0.76);
+  stroke-dasharray: 18 7;
+  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.48));
+}
+
+.hex-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.hex-dots i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #50c8ff;
+  box-shadow: 0 0 12px rgba(80, 200, 255, 0.85);
+  animation: vertexBlink 1.6s ease-in-out infinite;
+}
+
+.hex-dots i:nth-child(1) { left: 57px; top: 3px; animation-delay: 0s; }
+.hex-dots i:nth-child(2) { right: 9px; top: 31px; animation-delay: 0.25s; }
+.hex-dots i:nth-child(3) { right: 9px; bottom: 31px; animation-delay: 0.5s; }
+.hex-dots i:nth-child(4) { left: 57px; bottom: 3px; animation-delay: 0.75s; }
+.hex-dots i:nth-child(5) { left: 9px; bottom: 31px; animation-delay: 1s; }
+.hex-dots i:nth-child(6) { left: 9px; top: 31px; animation-delay: 1.25s; }
+
+.letter-m {
+  position: relative;
+  z-index: 3;
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: -4px;
+  color: #50c8ff;
+  text-shadow:
+    0 0 10px rgba(80, 200, 255, 0.9),
+    0 0 26px rgba(80, 200, 255, 0.4),
+    0 0 42px rgba(167, 139, 250, 0.22);
+}
+
+.splash-title {
+  margin-top: 32px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #e8eaf6;
+}
+
+.splash-title b {
+  color: #50c8ff;
+  font-weight: 700;
+  text-shadow: 0 0 16px rgba(80, 200, 255, 0.45);
+  animation: retryFlicker 4s linear infinite;
+}
+
+.title-line {
+  width: 0;
+  height: 1px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, transparent, #50c8ff 15%, #a78bfa 62%, transparent);
+  box-shadow: 0 0 16px rgba(80, 200, 255, 0.42);
+  animation: lineGrow 1.8s ease 0.75s forwards;
+}
+
+.splash-subtitle {
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 2px;
+  color: rgba(167, 139, 250, 0.74);
+  text-transform: uppercase;
+}
+
+.loader-track {
+  width: 180px;
+  height: 1px;
+  margin-top: 34px;
+  background: rgba(232, 234, 246, 0.12);
+  overflow: hidden;
+}
+
+.loader-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #50c8ff, #a78bfa);
+  box-shadow: 0 0 14px rgba(80, 200, 255, 0.68);
+  animation: loaderFill 3.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+.loading-text {
+  min-height: 14px;
+  margin-top: 16px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: rgba(232, 234, 246, 0.48);
+  text-transform: uppercase;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.loading-text.is-changing {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
+.splash-footer {
+  position: fixed;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(232, 234, 246, 0.28);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  pointer-events: none;
+}
+
+@keyframes logoEnter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rootOut {
+  to { opacity: 0; transform: scale(1.015); filter: blur(5px); }
+}
+
+@keyframes hexClockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hexCounter {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes vertexBlink {
+  0%, 100% { opacity: 0.32; transform: scale(0.72); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes lineGrow {
+  to { width: 220px; }
+}
+
+@keyframes retryFlicker {
+  0%, 91%, 100% { opacity: 1; }
+  92% { opacity: 0.42; }
+  93% { opacity: 1; }
+  94% { opacity: 0.68; }
+  96% { opacity: 1; }
+}
+
+@keyframes loaderFill {
+  to { width: 100%; }
+}
+
+@keyframes scanDown {
+  0% { top: -90px; opacity: 0; }
+  12% { opacity: 0.7; }
+  48% { opacity: 0.38; }
+  70%, 100% { top: 100%; opacity: 0; }
+}
+
+@keyframes orbDrift {
+  to { transform: translate3d(28px, -18px, 0) scale(1.08); }
+}

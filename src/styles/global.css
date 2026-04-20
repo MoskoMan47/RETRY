@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #0a0a0c;
+  --bg2: #0f0f12;
+  --bg3: #141418;
+  --bg4: #1a1a20;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.10);
+  --text: #e8e8f0;
+  --text2: #8888a0;
+  --text3: #555568;
+  --accent: #6C63FF;
+  --accent2: #8B85FF;
+  --accent-glow: rgba(108,99,255,0.15);
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --s1: var(--bg2);
+  --s2: var(--bg3);
+  --s3: var(--bg4);
+  --line: var(--border);
+  --line2: var(--border2);
+  --blue: var(--accent);
+  --blue-s: var(--accent-glow);
+  --blue-m: rgba(108,99,255,0.24);
+  --blue-b: rgba(108,99,255,0.34);
+  --on: var(--text);
+  --mid: var(--text2);
+  --dim: var(--text3);
+  --gold: #fbbf24;
+  --teal: #14b8a6;
+  --app-font-size: 13px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(1000px 400px at 65% -140px, rgba(108,99,255,0.12), transparent), var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: var(--app-font-size);
+  overflow: hidden;
+  user-select: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a,
+select,
+input[type="button"],
+input[type="submit"],
+input[type="checkbox"],
+input[type="range"],
+.nav-item,
+.sub-item,
+.file-item,
+.tool-select,
+.preset-btn,
+.tool-settings-btn,
+.run-btn,
+.fbtn,
+.pb,
+.conf-btn,
+.s-toggle,
+.theme-chip,
+.sound-item,
+.play-btn,
+.trash-btn {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  cursor: text;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(136,136,160,0.4);
+  border-radius: 20px;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.press {
+  animation: pressFx 0.18s ease;
+}
+
+@keyframes pressFx {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.985); }
+  100% { transform: scale(1); }
+}
