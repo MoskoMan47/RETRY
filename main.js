@@ -3076,6 +3076,16 @@ function verifyPackagedIntegrity() {
   return { ok: true }
 }
 
+function appendStartupLog(message) {
+  try {
+    const logDir = app.getPath('userData')
+    ensureDir(logDir)
+    const logPath = path.join(logDir, 'startup.log')
+    const line = `[${new Date().toISOString()}] ${String(message || '')}\n`
+    fs.appendFileSync(logPath, line, 'utf8')
+  } catch {}
+}
+
 function getUpdateRuntimeConfig() {
   const enabled = app.isPackaged && String(process.env.METARETRY_AUTO_UPDATE || '0').trim() === '1'
   const providerUrl = String(process.env.METARETRY_UPDATE_URL || '').trim()
@@ -3323,17 +3333,41 @@ function setWindowMode(mode) {
 }
 
 app.whenReady().then(async () => {
-  await clearChromiumStartupCacheInDev()
-  const integrity = verifyPackagedIntegrity()
-  if (!integrity.ok) {
-    dialog.showErrorBox('Metaretry Security Lock', `${integrity.error}\n\nThe app will close to protect your system.`)
+  try {
+    appendStartupLog('App startup begin.')
+    await clearChromiumStartupCacheInDev()
+    const integrity = verifyPackagedIntegrity()
+    if (!integrity.ok) {
+      appendStartupLog(`Integrity blocked startup: ${integrity.error}`)
+      dialog.showErrorBox('Metaretry Security Lock', `${integrity.error}\n\nThe app will close to protect your system.`)
+      app.quit()
+      return
+    }
+    if (app.isPackaged) Menu.setApplicationMenu(null)
+    createWindow()
+    setupAutoUpdater()
+    createTray()
+    appendStartupLog('App startup completed.')
+  } catch (error) {
+    const errText = error?.stack || error?.message || String(error)
+    appendStartupLog(`Fatal startup error: ${errText}`)
+    dialog.showErrorBox('Metaretry Startup Error', `Failed to launch application.\n\n${errText}`)
     app.quit()
-    return
   }
-  if (app.isPackaged) Menu.setApplicationMenu(null)
-  createWindow()
-  setupAutoUpdater()
-  createTray()
+})
+
+process.on('uncaughtException', (error) => {
+  const errText = error?.stack || error?.message || String(error)
+  appendStartupLog(`uncaughtException: ${errText}`)
+  try { dialog.showErrorBox('Metaretry Fatal Error', errText) } catch {}
+  try { app.quit() } catch {}
+})
+
+process.on('unhandledRejection', (reason) => {
+  const errText = reason?.stack || reason?.message || String(reason)
+  appendStartupLog(`unhandledRejection: ${errText}`)
+  try { dialog.showErrorBox('Metaretry Fatal Error', errText) } catch {}
+  try { app.quit() } catch {}
 })
 
 app.on('window-all-closed', () => {
