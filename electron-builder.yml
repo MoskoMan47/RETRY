@@ -27,7 +27,7 @@ forceCodeSigning: false
 
 win:
   icon: build/icon.ico
-  sign: false
+  sign: null
   signAndEditExecutable: false
   artifactName: "${productName}-${version}-${arch}.${ext}"
   target:
