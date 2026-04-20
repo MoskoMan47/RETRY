@@ -14,7 +14,11 @@ files:
   - Client Sound/**/*
   - Sounds UI/**/*
   - Image/**/*
+  - integrity-manifest.json
   - package.json
+
+beforePack: scripts/electron-builder-before-pack.js
+afterPack: scripts/electron-builder-after-pack.js
 
 asar: true
 asarUnpack:
