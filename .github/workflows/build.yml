@@ -15,10 +15,6 @@ jobs:
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       CSC_FOR_PULL_REQUEST: 'false'
-      CSC_LINK: ''
-      CSC_KEY_PASSWORD: ''
-      WIN_CSC_LINK: ''
-      WIN_CSC_KEY_PASSWORD: ''
 
     steps:
       - name: Checkout
@@ -34,14 +30,15 @@ jobs:
         run: npm ci
 
       - name: Build Windows artifacts
-        run: npm run build:win
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          CSC_FOR_PULL_REQUEST: 'false'
-          CSC_LINK: ''
-          CSC_KEY_PASSWORD: ''
-          WIN_CSC_LINK: ''
-          WIN_CSC_KEY_PASSWORD: ''
+        shell: pwsh
+        run: |
+          Remove-Item Env:WIN_CSC_LINK -ErrorAction SilentlyContinue
+          Remove-Item Env:WIN_CSC_KEY_PASSWORD -ErrorAction SilentlyContinue
+          Remove-Item Env:CSC_LINK -ErrorAction SilentlyContinue
+          Remove-Item Env:CSC_KEY_PASSWORD -ErrorAction SilentlyContinue
+          $env:CSC_IDENTITY_AUTO_DISCOVERY = 'false'
+          $env:CSC_FOR_PULL_REQUEST = 'false'
+          npm run build:win
 
       - name: Upload EXE artifacts
         uses: actions/upload-artifact@v4
